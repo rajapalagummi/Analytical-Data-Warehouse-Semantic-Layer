@@ -1,6 +1,6 @@
 {
   "pipeline": "Urban Energy Data Warehouse",
-  "generated_at": "2026-10-12T08:04:55.522921",
+  "generated_at": "2026-11-26T05:41:44.193473",
   "layers": {
     "raw": {
       "tables": [

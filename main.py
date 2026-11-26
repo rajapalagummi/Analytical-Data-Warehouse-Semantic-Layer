@@ -5,6 +5,7 @@ Runs: data generation → dbt models → analytical outputs → Metabase setup i
 import os
 import sys
 import json
+import re
 import subprocess
 import duckdb
 import pandas as pd
@@ -61,8 +62,8 @@ def run_dbt_tests():
         cwd=os.path.abspath(DBT_DIR),
         env=env, capture_output=True, text=True
     )
-    passed = result.stdout.count("PASS")
-    failed = result.stdout.count("FAIL") + result.stdout.count("ERROR")
+    passed = int(re.search(r"PASS=(\d+)", result.stdout).group(1))
+    failed = int(re.search(r"ERROR=(\d+)", result.stdout).group(1))
     print(f"[dbt] Tests: {passed} passed | {failed} failed")
     return passed, failed
 
@@ -278,7 +279,7 @@ def generate_outputs(con):
             "valid_pct": float(dq["valid_pct"].iloc[0]),
             "estimated_count": int(dq["estimated_count"].iloc[0]),
             "outlier_count": int(dq["outlier_count"].iloc[0]),
-            "dbt_tests_defined": 12,
+            "dbt_tests_defined": 22,
             "governance_controls": ["unique keys","not_null","accepted_values","row-level security"]
         }
         path = os.path.join(OUTPUT_DIR, "data_quality_report.json")

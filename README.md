@@ -151,7 +151,7 @@ dimension: regulatory_authority {
 
 ### 4. dbt Schema Tests — Data Quality Enforcement
 
-12 tests defined in schema.yml:
+22 tests defined in schema.yml:
 
 ```yaml
 - name: dim_buildings
@@ -169,7 +169,7 @@ dimension: regulatory_authority {
         - not_null
 ```
 
-45 tests passed across all 5 models.
+22 tests passed across all 5 models.
 
 ### 5. Data Governance Documentation
 
@@ -200,7 +200,7 @@ Every model is documented with:
 - **200** NYC buildings across 5 boroughs and 6 building types
 - **100,000** daily smart meter readings (3 years, 2022–2024)
 - **5 dbt models**: 2 staging views + 2 mart tables + 1 metrics table
-- **45 data quality tests** passed (unique, not_null, accepted_values, referential integrity)
+- **22 data quality tests** passed (unique, not_null, accepted_values)
 - **93.8%** valid reading rate with outlier detection and DQ flagging
 - **7,200 rows** in the monthly KPI metrics table with rolling windows and YoY
 - **3 LookML files**: 2 views + 1 explore with access controls + 1 dashboard definition

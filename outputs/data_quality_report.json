@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-10-12T08:05:18.257181",
+  "generated_at": "2026-11-26T05:41:44.230401",
   "total_readings": 97963,
   "valid_pct": 93.85,
   "estimated_count": 6022,
   "outlier_count": 0,
-  "dbt_tests_defined": 12,
+  "dbt_tests_defined": 22,
   "governance_controls": [
     "unique keys",
     "not_null",
